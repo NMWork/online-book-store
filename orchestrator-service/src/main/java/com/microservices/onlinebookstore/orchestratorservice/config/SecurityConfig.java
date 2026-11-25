@@ -26,6 +26,9 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/actuator", "/actuator/**")
+                        .permitAll())
+                .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/sagas/*/reconcile", "/api/recovery/payments")
                         .hasRole("ADMIN")
                         .anyRequest().authenticated())
