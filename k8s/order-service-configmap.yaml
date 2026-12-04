@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: order-service-config
+  namespace: online-book-store
+
+data:
+  SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3307/order_db
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://host.docker.internal:8761/eureka/
