@@ -38,6 +38,17 @@ eureka:
 jwt:
   secret: AzuO7Gnu7VUAHzzkNnb4w0BiOnMXfR2aviP80gCkp+U=
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  structured:
+    format:
+      console: logstash
+
 
 
 

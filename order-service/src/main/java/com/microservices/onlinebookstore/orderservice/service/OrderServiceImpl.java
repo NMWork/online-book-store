@@ -38,6 +38,12 @@ public class OrderServiceImpl implements OrderService{
         Order order = prepareOrder(request, OrderStatus.CREATED, userId);
         Order savedOrder = orderRepository.save(order);
 
+        log.atInfo()
+                .addKeyValue("orderId", savedOrder.getId())
+                .addKeyValue("customerId", savedOrder.getCustomerId())
+                .addKeyValue("totalAmount", savedOrder.getTotalAmount())
+                .log("Order created successfully");
+
         publishOrderCreatedEvent(savedOrder);
 
         return prepareOrderResponse(savedOrder);
