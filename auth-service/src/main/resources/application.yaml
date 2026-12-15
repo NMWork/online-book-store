@@ -27,3 +27,8 @@ eureka:
 jwt:
   secret: AzuO7Gnu7VUAHzzkNnb4w0BiOnMXfR2aviP80gCkp+U=
   expiration: 3600000   # 1 hour, in milliseconds
+
+logging:
+  structured:
+    format:
+      console: logstash

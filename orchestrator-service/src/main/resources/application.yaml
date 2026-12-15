@@ -35,6 +35,9 @@ logging:
   level:
     org.springframework.cloud.loadbalancer: DEBUG
     com.netflix.discovery: DEBUG
+  structured:
+    format:
+      console: logstash
 
 resilience4j:
   circuitbreaker:
@@ -76,4 +79,5 @@ management:
   health:
     circuitbreakers:
       enabled: true
+
 

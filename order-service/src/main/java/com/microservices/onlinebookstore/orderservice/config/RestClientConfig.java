@@ -1,5 +1,6 @@
 package com.microservices.onlinebookstore.orderservice.config;
 
+import org.slf4j.MDC;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,7 +12,17 @@ public class RestClientConfig {
     @Bean
     @LoadBalanced
     public RestClient.Builder restClientBuilder() {
-        return RestClient.builder();
+        return RestClient.builder()
+                .requestInterceptor((request, body, execution) -> {
+
+                    String correlationId = MDC.get("correlationId");
+
+                    if (correlationId != null && !correlationId.isBlank()) {
+                        request.getHeaders().set("X-Correlation-ID", correlationId);
+                    }
+
+                    return execution.execute(request, body);
+                });
     }
 
 }

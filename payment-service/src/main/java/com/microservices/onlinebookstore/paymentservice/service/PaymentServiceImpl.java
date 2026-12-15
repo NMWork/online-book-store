@@ -69,6 +69,13 @@ public class PaymentServiceImpl implements PaymentService {
         try {
             // Flush here so a unique-key race is detected before gateway processing starts.
             payment = paymentRepository.saveAndFlush(payment);
+
+            log.atInfo()
+                    .addKeyValue("paymentId", payment.getId())
+                    .addKeyValue("orderId", payment.getOrderId())
+                    .addKeyValue("totalAmount", payment.getAmount())
+                    .log("Payment attempted with status "+payment.getStatus());
+
         } catch (DataIntegrityViolationException ex) {
             if (!isDuplicateKeyViolation(ex)) {
                 throw ex;

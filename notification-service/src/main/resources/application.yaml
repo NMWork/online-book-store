@@ -29,3 +29,8 @@ eureka:
 
   instance:
     prefer-ip-address: true
+
+logging:
+  structured:
+    format:
+      console: logstash

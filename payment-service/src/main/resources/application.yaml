@@ -26,4 +26,9 @@ eureka:
 jwt:
   secret: AzuO7Gnu7VUAHzzkNnb4w0BiOnMXfR2aviP80gCkp+U=
 
+logging:
+  structured:
+    format:
+      console: logstash
+
 

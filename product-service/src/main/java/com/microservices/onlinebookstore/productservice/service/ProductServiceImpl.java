@@ -7,12 +7,14 @@ import com.microservices.onlinebookstore.productservice.exception.DuplicateIsbnE
 import com.microservices.onlinebookstore.productservice.exception.ProductNotFoundException;
 import com.microservices.onlinebookstore.productservice.repository.ProductRepository;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Transactional
 @Service
+@Slf4j
 public class ProductServiceImpl implements ProductService {
 
     private final ProductRepository productRepository;
@@ -33,7 +35,9 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public ProductResponse getProductById(Long id){
         Product product = productRepository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
-            return prepareProductResponse(product);
+        log.atInfo()
+                .log("getProductById product with id {}",id);
+        return prepareProductResponse(product);
     }
 
     @Override

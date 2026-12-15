@@ -6,10 +6,12 @@ import com.microservices.onlinebookstore.authservice.entity.User;
 import com.microservices.onlinebookstore.authservice.exception.InvalidCredentialsException;
 import com.microservices.onlinebookstore.authservice.exception.UserAlreadyExistsException;
 import com.microservices.onlinebookstore.authservice.repository.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
+@Slf4j
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
@@ -50,7 +52,8 @@ public class AuthServiceImpl implements AuthService {
         if(!passwordEncoder.matches(request.password(), user.getPassword())){
             throw new  InvalidCredentialsException("Invalid UserName or Password");
         }
-
+        log.atInfo()
+                .log(user.getUsername()+" logged in");
         return user;
     }
 }
