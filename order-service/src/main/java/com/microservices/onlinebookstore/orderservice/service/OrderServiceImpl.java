@@ -18,6 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Counter;
+
 @Service
 @Slf4j
 public class OrderServiceImpl implements OrderService{
@@ -25,12 +28,17 @@ public class OrderServiceImpl implements OrderService{
     private final OrderRepository orderRepository;
     private final ProductClient productClient;
     private final OrderEventProducer orderEventProducer;
+    private final Counter ordersCreatedCounter;
 
     public OrderServiceImpl(OrderRepository orderRepository, ProductClient productClient
-            , OrderEventProducer orderEventProducer) {
+            , OrderEventProducer orderEventProducer, MeterRegistry meterRegistry) {
         this.orderRepository = orderRepository;
         this.productClient = productClient;
         this.orderEventProducer = orderEventProducer;
+        this.ordersCreatedCounter = Counter.builder("orders.created")
+                .description("Total number of orders successfully created")
+                .register(meterRegistry);
+
     }
 
     @Override
@@ -43,6 +51,8 @@ public class OrderServiceImpl implements OrderService{
                 .addKeyValue("customerId", savedOrder.getCustomerId())
                 .addKeyValue("totalAmount", savedOrder.getTotalAmount())
                 .log("Order created successfully");
+
+        ordersCreatedCounter.increment();
 
         publishOrderCreatedEvent(savedOrder);
 
